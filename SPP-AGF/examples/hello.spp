@@ -1,0 +1,20 @@
+declare function Main() {
+    stdc:RunC({
+        #include "agf.h"
+
+        if (agf_init("My S++ App", 800, 500)) {
+            while (agf_poll_events()) {
+                agf_clear(25, 28, 40, 255);
+
+                agf_set_color(70, 160, 255, 255);
+                agf_fill_rect(100, 100, 200, 120);
+
+                agf_set_color(255, 255, 255, 255);
+                agf_draw_text("HELLO SPP AGF", 100, 270, 4);
+
+                agf_present();
+            }
+            agf_shutdown();
+        }
+    });
+}
